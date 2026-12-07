@@ -1,0 +1,31 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+*.log
+
+# Model Weights & Runtime Artifacts
+*.pt
+*.pth
+*.onnx
+*.h5
+*.pb
+*.dat
+weights/
+runs/
+_sources/
+
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+*token*
+Gi.txt
+
+# OS Files
+.DS_Store
+Thumbs.db
