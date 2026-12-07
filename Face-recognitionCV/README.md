@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="Face-recognitionCV Banner" width="100%">
-</p>
-
 <h1 align="center">Face-recognitionCV</h1>
 
 <p align="center">
@@ -59,17 +55,6 @@ flowchart TD
     K --> L["Draw OpenCV Bounding Box & Label on Image"]
     L --> M["Display Final Output via cv2_imshow()"]
 ```
-
----
-
-## 📐 Mathematical Intuition
-
-For a reference face encoding $\mathbf{u} \in \mathbb{R}^{128}$ and a test face encoding $\mathbf{v} \in \mathbb{R}^{128}$, the Euclidean distance $D(\mathbf{u}, \mathbf{v})$ is calculated as:
-
-$$D(\mathbf{u}, \mathbf{v}) = \|\mathbf{u} - \mathbf{v}\|_2 = \sqrt{\sum_{i=1}^{128} (u_i - v_i)^2}$$
-
-- **$D(\mathbf{u}, \mathbf{v}) < 0.40$:** Strong confidence match ($\rightarrow$ **Matched**)
-- **$D(\mathbf{u}, \mathbf{v}) \ge 0.40$:** Different identities ($\rightarrow$ **Unknown**)
 
 ---
 

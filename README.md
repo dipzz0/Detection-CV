@@ -1,8 +1,8 @@
 <div align="center">
 
-# 👁️ Detection-CV — Unified Computer Vision Suite
+# Detection-CV — Unified Computer Vision Suite
 
-**A unified 4-in-1 Computer Vision repository bringing together [`Face-detectionCV`](Face-detectionCV/), [`Face-recognitionCV`](Face-recognitionCV/), [`Object-detectionCV`](Object-detectionCV/), and [`Pedestrian-detectionCV`](Pedestrian-detectionCV/) — complete with each project's original notebooks, scripts, banner visuals, and documentation.**
+**A unified 4-in-1 Computer Vision repository bringing together [`Face-detectionCV`](Face-detectionCV/), [`Face-recognitionCV`](Face-recognitionCV/), [`Object-detectionCV`](Object-detectionCV/), and [`Pedestrian-detectionCV`](Pedestrian-detectionCV/) — complete with each project's original notebooks, scripts, and documentation.**
 
 ![Suite](https://img.shields.io/badge/Projects-4_CV_Repositories-38bdf8?style=for-the-badge)
 ![YOLOv8](https://img.shields.io/badge/Model-YOLOv8_Nano-8b5cf6?style=for-the-badge&logo=ultralytics&logoColor=white)
@@ -23,7 +23,7 @@
 | 2 | **Included CV Repositories** | Side-by-side matrix of all 4 projects with 1-Click Colab launch links | [Jump →](#-included-cv-repositories) |
 | 3 | **System Architecture** | End-to-end pipeline connecting image input to all 4 deep learning engines | [Jump →](#-system-architecture) |
 | 4 | **Complete Tech Stack** | Compact breakdown of models, frameworks, vision libraries, and runtimes | [Jump →](#-complete-tech-stack) |
-| 5 | **Module Deep Dives** | Detailed architecture, original banners, math/logic, and COCO classes per project | [Jump →](#-module-deep-dives) |
+| 5 | **Module Deep Dives** | Detailed architecture, workflow, logic, and COCO classes per project | [Jump →](#-module-deep-dives) |
 | 6 | **Quick Start Guide** | How to run any project in Google Colab or locally on your machine | [Jump →](#-quick-start-guide) |
 | 7 | **Repository Structure** | Complete directory tree preserving all 4 original project folders | [Jump →](#-repository-structure) |
 | 8 | **Troubleshooting & FAQ** | Fixes for `cv2_imshow`, `dlib` install, empty encodings, and Colab GPU | [Jump →](#-troubleshooting--faq) |
@@ -33,12 +33,12 @@
 
 ## 🌟 Project Overview
 
-**Detection-CV** combines four complete Computer Vision projects into one unified repository — keeping each project's original structure, naming, headings, notebooks, scripts, and banner assets intact inside its own directory.
+**Detection-CV** combines four complete Computer Vision projects into one unified repository — keeping each project's original structure, naming, headings, notebooks, and scripts intact inside its own directory.
 
 ### Why Combine All 4 Repositories?
 
 - **Single Hub for All Vision Tasks:** Browse **Face Detection**, **Face Recognition**, **Object Detection**, and **Pedestrian Detection** in one clean workspace instead of switching across four repositories.
-- **Preserves Every Original Project:** Each folder (`Face-detectionCV/`, `Face-recognitionCV/`, `Object-detectionCV/`, `Pedestrian-detectionCV/`) keeps its original `.ipynb` notebook, `.py` script, `assets/banner.svg`, and project `README.md`.
+- **Preserves Every Original Project:** Each folder (`Face-detectionCV/`, `Face-recognitionCV/`, `Object-detectionCV/`, `Pedestrian-detectionCV/`) keeps its original `.ipynb` notebook, `.py` script, and project `README.md`.
 - **1-Click Google Colab Ready:** Every module includes an interactive Colab workflow (`google.colab.files.upload()` + `cv2_imshow()`) that runs out of the box with zero local GPU setup.
 - **Production-Grade Open Models:** Spans **RetinaFace FPN** (multi-scale face localization), **dlib ResNet-34 128D** (metric face verification), and **Ultralytics YOLOv8 Nano** (80-class COCO detection & Class-0 pedestrian filtering).
 
@@ -99,10 +99,6 @@ flowchart TD
 
 ### 1. Face-detectionCV
 
-<p align="center">
-  <img src="Face-detectionCV/assets/banner.svg" alt="Face-detectionCV Banner" width="100%">
-</p>
-
 Uses **RetinaFace**, a single-stage multi-task neural network powered by a Feature Pyramid Network (FPN) to accurately detect faces across extreme scales, angles, and occlusions (masks, hats, sunglasses).
 
 - **Pipeline:** `cv2.imread()` → `RetinaFace.detect_faces(img)` → iterate dictionary values → unpack `face["facial_area"]` (`x1, y1, x2, y2`) → `cv2.rectangle(..., (0, 255, 0), 2)` → `cv2_imshow(img)`.
@@ -112,30 +108,14 @@ Uses **RetinaFace**, a single-stage multi-task neural network powered by a Featu
 
 ### 2. Face-recognitionCV
 
-<p align="center">
-  <img src="Face-recognitionCV/assets/banner.svg" alt="Face-recognitionCV Banner" width="100%">
-</p>
+Performs 1-to-1 biometric identity matching between a **Known Reference Image** and a **Test Query Image** using `dlib`'s deep metric ResNet-34 encoder (`distance < 0.40` → **`Matched`**, otherwise **`Unknown`**).
 
-Performs 1-to-1 biometric identity matching between a **Known Reference Image** and a **Test Query Image** using `dlib`'s deep metric ResNet-34 encoder.
-
-- **Mathematical Intuition:** Given reference encoding $\mathbf{u} \in \mathbb{R}^{128}$ and query encoding $\mathbf{v} \in \mathbb{R}^{128}$:
-
-$$D(\mathbf{u}, \mathbf{v}) = \|\mathbf{u} - \mathbf{v}\|_2 = \sqrt{\sum_{i=1}^{128} (u_i - v_i)^2}$$
-
-| Distance Threshold | Decision Label | Meaning |
-| :---: | :---: | :--- |
-| $D(\mathbf{u}, \mathbf{v}) < 0.40$ | **`Matched`** | Strong confidence that both faces belong to the same person |
-| $D(\mathbf{u}, \mathbf{v}) \ge 0.40$ | **`Unknown`** | Identities do not match under strict thresholding |
-
+- **Pipeline:** Upload known & test images → `face_encodings()` (128D vectors) → `face_distance()` → threshold check (`< 0.40`) → `face_locations()` → draw bounding box + label → `cv2_imshow(img)`.
 - **Folder:** [`Face-recognitionCV/`](Face-recognitionCV/) · **Full Guide:** [`Face-recognitionCV/README.md`](Face-recognitionCV/README.md)
 
 ---
 
 ### 3. Object-detectionCV
-
-<p align="center">
-  <img src="Object-detectionCV/assets/banner.svg" alt="Object-detectionCV Banner" width="100%">
-</p>
 
 Runs **Ultralytics YOLOv8 Nano (`yolov8n.pt`)** pre-trained on all **80 classes of MS COCO**, detecting multiple simultaneous categories and plotting color-coded bounding boxes and confidence percentages via `results[0].plot()`.
 
@@ -153,10 +133,6 @@ Runs **Ultralytics YOLOv8 Nano (`yolov8n.pt`)** pre-trained on all **80 classes 
 ---
 
 ### 4. Pedestrian-detectionCV
-
-<p align="center">
-  <img src="Pedestrian-detectionCV/assets/banner.svg" alt="Pedestrian-detectionCV Banner" width="100%">
-</p>
 
 Specializes **YOLOv8 Nano (`yolov8n.pt`)** for **smart-city surveillance, crosswalk analytics, and ADAS pedestrian perception** by isolating MS COCO Class `0` (`person`) and filtering out all non-human objects.
 
@@ -211,25 +187,21 @@ Detection-CV/
 ├── LICENSE                                # MIT License
 │
 ├── Face-detectionCV/
-│   ├── assets/banner.svg                  # Original Face-detectionCV banner
 │   ├── Face-detection.ipynb               # RetinaFace Colab notebook
 │   ├── Face-detection.py                  # RetinaFace Python script
 │   └── README.md                          # Original Face-detectionCV documentation
 │
 ├── Face-recognitionCV/
-│   ├── assets/banner.svg                  # Original Face-recognitionCV banner
 │   ├── Face-recognition.ipynb             # dlib 128D Colab notebook
 │   ├── Face-recognition.py                # dlib 128D Python script
 │   └── README.md                          # Original Face-recognitionCV documentation
 │
 ├── Object-detectionCV/
-│   ├── assets/banner.svg                  # Original Object-detectionCV banner
 │   ├── Object-detection.ipynb             # YOLOv8n MS COCO Colab notebook
 │   ├── Object-detection.py                # YOLOv8n Python script
 │   └── README.md                          # Original Object-detectionCV documentation
 │
 └── Pedestrian-detectionCV/
-    ├── assets/banner.svg                  # Original Pedestrian-detectionCV banner
     ├── Pedestrian-detection.ipynb         # YOLOv8n Class-0 Colab notebook
     ├── Pedestrian-detection.py            # YOLOv8n Pedestrian Python script
     └── README.md                          # Original Pedestrian-detectionCV documentation

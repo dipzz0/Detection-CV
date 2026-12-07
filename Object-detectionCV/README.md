@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="Object-detectionCV Banner" width="100%">
-</p>
-
 <h1 align="center">Object-detectionCV</h1>
 
 <p align="center">

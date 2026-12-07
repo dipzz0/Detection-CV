@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="Pedestrian-detectionCV Banner" width="100%">
-</p>
-
 <h1 align="center">Pedestrian-detectionCV</h1>
 
 <p align="center">

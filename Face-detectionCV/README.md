@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="Face-detectionCV Banner" width="100%">
-</p>
-
 <h1 align="center">Face-detectionCV</h1>
 
 <p align="center">
