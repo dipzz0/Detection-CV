@@ -1,0 +1,7 @@
+# Unified dependencies across all 4 Detection-CV modules
+ultralytics
+retina-face
+face_recognition
+opencv-python-headless
+pillow
+numpy
